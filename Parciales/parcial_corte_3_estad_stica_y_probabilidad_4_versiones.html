@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parcial Corte 3 — Estadística y Probabilidad (4 Versiones)</title>
+<style>
+@page {
+    size: A4;
+    margin: 1.1cm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 9.8pt;
+    line-height: 1.26;
+    margin: 0;
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+/* ===== BARRA DE CONTROL SUPERIOR (NO SE IMPRIME) ===== */
+.toolbar-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #0f1e2e;
+    padding: 12px 18px;
+    box-shadow: 0 4px 16px rgba(15, 30, 46, 0.28);
+    border-bottom: 1px solid #1e3a52;
+}
+
+.toolbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.pill-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background: #1e3144;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+    border: 1px solid #2b4259;
+}
+
+.pill-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+}
+
+.pill-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.pill-btn.active {
+    background: #ffffff;
+    color: #0f1e2e;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.btn-print {
+    border: none;
+    background: #10b981;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.16s ease, transform 0.1s ease;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    white-space: nowrap;
+}
+
+.btn-print:hover {
+    background: #059669;
+}
+
+.btn-print:active {
+    transform: translateY(1px);
+}
+
+.toolbar-meta {
+    margin-left: auto;
+    color: #94a3b8;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12.5px;
+}
+
+/* ===== CONTENEDOR DE HOJAS A4 ===== */
+.pages-container {
+    padding: 22px 14px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+.examen-version {
+    width: 100%;
+    max-width: 210mm;
+    background: #ffffff;
+    padding: 12mm 13mm;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
+    border-radius: 4px;
+    color: #000000;
+}
+
+.examen-version.hidden {
+    display: none;
+}
+
+/* ===== FORMATO INSTITUCIONAL DEL ARCHIVO ADJUNTO ===== */
+.encabezado {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.encabezado .logo {
+    max-height: 54px;
+    margin-bottom: 4px;
+}
+
+.encabezado h2,
+.encabezado h3 {
+    margin: 0;
+    line-height: 1.25;
+}
+
+.encabezado h2 {
+    font-size: 13pt;
+}
+
+.encabezado h3 {
+    font-size: 10.5pt;
+    font-weight: bold;
+}
+
+.version-tag {
+    display: inline-block;
+    border: 1.5px solid #000;
+    padding: 1px 8px;
+    margin-left: 6px;
+    font-size: 9.5pt;
+    vertical-align: middle;
+}
+
+.datos-estudiante {
+    margin: 8px 0 10px;
+    font-size: 9.8pt;
+}
+
+.instrucciones {
+    border: 1px solid #000;
+    padding: 7px 9px;
+    margin-bottom: 12px;
+    font-size: 9.5pt;
+}
+
+/* Clave rápida docente (solo visible en modo Solucionario) */
+.clave-rapida {
+    display: none;
+    background: #ecfdf5;
+    border: 1.5px solid #059669;
+    padding: 7px 10px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    font-size: 9.2pt;
+    color: #064e3b;
+}
+
+body.modo-solucionario .clave-rapida {
+    display: block;
+}
+
+.columnas {
+    column-count: 2;
+    column-gap: 22px;
+}
+
+.pregunta {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #000;
+    padding: 7px 8px;
+    margin-bottom: 10px;
+    background: #fff;
+}
+
+.enunciado {
+    margin-bottom: 5px;
+    text-align: justify;
+}
+
+.math {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-style: italic;
+}
+
+.math-rm {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-style: normal;
+}
+
+.opcion {
+    margin-left: 14px;
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+body.modo-solucionario .opcion.correcta {
+    background-color: #d1fae5;
+    border-left: 3px solid #059669;
+    font-weight: bold;
+    color: #065f46;
+}
+
+body.modo-solucionario .opcion.correcta::after {
+    content: "  ✓";
+    color: #059669;
+    font-weight: bold;
+}
+
+.justificacion {
+    margin-top: 7px;
+    border-top: 1px dashed #999;
+    padding-top: 5px;
+    min-height: 46px;
+}
+
+body.ocultar-espacio-just .justificacion {
+    display: none;
+}
+
+body.modo-solucionario.ocultar-espacio-just .justificacion {
+    display: block;
+}
+
+.solucion-texto {
+    display: none;
+    margin-top: 3px;
+    font-size: 8.9pt;
+    color: #065f46;
+    background: #f0fdf4;
+    padding: 5px 6px;
+    border-radius: 3px;
+    line-height: 1.35;
+}
+
+body.modo-solucionario .solucion-texto {
+    display: block;
+}
+
+body.modo-solucionario .justificacion {
+    min-height: auto;
+    border-top-color: #059669;
+}
+
+/* Tablas de distribución de probabilidad */
+.tabla-dist {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0;
+    font-size: 9pt;
+    text-align: center;
+}
+
+.tabla-dist th,
+.tabla-dist td {
+    border: 1px solid #000;
+    padding: 3px 5px;
+}
+
+.tabla-dist th {
+    background: #f1f5f9;
+    font-weight: bold;
+}
+
+.celda-hueco .valor-sol {
+    display: none;
+    color: #047857;
+    font-weight: bold;
+}
+
+.celda-hueco .valor-est {
+    display: inline;
+    color: #64748b;
+}
+
+body.modo-solucionario .celda-hueco {
+    background: #d1fae5;
+}
+
+body.modo-solucionario .celda-hueco .valor-sol {
+    display: inline;
+}
+
+body.modo-solucionario .celda-hueco .valor-est {
+    display: none;
+}
+
+/* ===== RESPONSIVO EN PANTALLA ===== */
+@media screen and (max-width: 760px) {
+    .examen-version {
+        padding: 14px;
+    }
+    .columnas {
+        column-count: 1;
+    }
+    .toolbar-meta {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* ===== REGLAS DE IMPRESIÓN ===== */
+@media print {
+    body {
+        background: #ffffff;
+        margin: 0;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .pages-container {
+        padding: 0;
+        gap: 0;
+        display: block;
+    }
+    .examen-version {
+        max-width: none;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+    }
+    .examen-version:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+    }
+    .examen-version.hidden {
+        display: none !important;
+    }
+    .columnas {
+        column-count: 2 !important;
+        column-gap: 22px !important;
+    }
+    body.modo-solucionario .opcion.correcta,
+    body.modo-solucionario .solucion-texto,
+    body.modo-solucionario .clave-rapida,
+    body.modo-solucionario .celda-hueco {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- BARRA DE CONTROL INTERACTIVA -->
+<header class="toolbar-wrapper no-print" role="banner">
+    <div class="toolbar-inner">
+        <div class="toolbar-row">
+            <div class="pill-group" role="group" aria-label="Selector de versiones">
+                <button type="button" class="pill-btn active" data-version="ALL">Todas (A, B, C, D)</button>
+                <button type="button" class="pill-btn" data-version="A">Versión A</button>
+                <button type="button" class="pill-btn" data-version="B">Versión B</button>
+                <button type="button" class="pill-btn" data-version="C">Versión C</button>
+                <button type="button" class="pill-btn" data-version="D">Versión D</button>
+            </div>
+            <span class="toolbar-meta" id="status-info">Mostrando 4 versiones · Vista Estudiante</span>
+        </div>
+        <div class="toolbar-row">
+            <div class="pill-group" role="group" aria-label="Modo de visualización">
+                <button type="button" class="pill-btn active" id="btn-estudiante">Vista Estudiante</button>
+                <button type="button" class="pill-btn" id="btn-solucionario">Solucionario Docente</button>
+            </div>
+            <div class="pill-group" role="group" aria-label="Opciones de formato">
+                <button type="button" class="pill-btn" id="btn-toggle-just">Ocultar/Mostrar Justificación</button>
+            </div>
+            <button type="button" class="btn-print" id="btn-imprimir">Imprimir / PDF</button>
+        </div>
+    </div>
+</header>
+
+<main class="pages-container" id="contenedor-examenes"></main>
+
+<script>
+const EXAMENES = [
+    {
+        version: "A",
+        clave: "1:B · 2:A · 3:C · 4:D · 5:B · 6:C · 7:A · 8:D · 9:B · 10:C",
+        preguntas: [
+            {
+                num: 1,
+                enunciado: "En un control de aduanas, se sabe que 1 de cada 100 viajeros transporta mercancía no declarada. Un escáner detecta correctamente al infractor en el 98% de los casos, pero genera una falsa alarma en el 4% de los viajeros honestos. Si el escáner emite una alarma, ¿cuál es la probabilidad de que el viajero realmente transporte mercancía no declarada?",
+                opciones: ["A. 4.94%", "B. 19.84%", "C. 98.00%", "D. 39.60%"],
+                correcta: 1,
+                solucion: "Por Teorema de Bayes: <i>P</i>(<i>I</i>|<i>A</i>) = (0.01 × 0.98) / (0.01 × 0.98 + 0.99 × 0.04) = 0.0098 / 0.0494 ≈ 0.1984 = <strong>19.84%</strong>."
+            },
+            {
+                num: 2,
+                enunciado: "De un grupo de 5 matrimonios (10 personas en total), se debe seleccionar una delegación de 4 personas. ¿De cuántas maneras puede conformarse si incluye exactamente dos matrimonios completos?",
+                opciones: ["A. 10", "B. 5", "C. 80", "D. 120"],
+                correcta: 0,
+                solucion: "Se eligen 2 matrimonios completos entre los 5 disponibles: C(5, 2) = (5 × 4) / 2 = <strong>10</strong> maneras."
+            },
+            {
+                num: 3,
+                enunciado: "En un equipo de desarrollo hay 8 programadores backend y 4 frontend. Se requiere conformar un comité de 5 integrantes. ¿De cuántas formas puede integrarse si debe contar con al menos un desarrollador frontend?",
+                opciones: ["A. 56", "B. 792", "C. 736", "D. 848"],
+                correcta: 2,
+                solucion: "Por complemento (total menos comités solo backend): C(12, 5) − C(8, 5) = 792 − 56 = <strong>736</strong> formas."
+            },
+            {
+                num: 4,
+                enunciado: "En un grupo de 120 estudiantes, 72 cursan estadística, 54 cursan programación y 26 cursan ambas asignaturas. ¿Cuál es la probabilidad de que un estudiante seleccionado al azar curse al menos una de las dos asignaturas?",
+                opciones: ["A. 16.67%", "B. 60.00%", "C. 72.00%", "D. 83.33%"],
+                correcta: 3,
+                solucion: "Regla de la adición: <i>P</i>(<i>E</i> ∪ <i>P</i>) = (72 + 54 − 26) / 120 = 100 / 120 ≈ 0.8333 = <strong>83.33%</strong>."
+            },
+            {
+                num: 5,
+                enunciado: "Una urna contiene 5 bolas rojas, 4 azules y 3 verdes. Se extraen tres bolas consecutivamente sin reemplazo. ¿Cuál es la probabilidad de obtener primero una roja, luego una azul y finalmente una verde?",
+                opciones: ["A. 1/12", "B. 1/22", "C. 1/10", "D. 3/22"],
+                correcta: 1,
+                solucion: "Regla de la multiplicación sin reemplazo: <i>P</i> = (5/12) × (4/11) × (3/10) = 60/1320 = <strong>1/22</strong>."
+            },
+            {
+                num: 6,
+                enunciado: "Una planta recibe un lote de 25 servomotores, de los cuales 5 están defectuosos. Auditoría extrae una muestra aleatoria de 4 servomotores sin reemplazo. Usando la distribución hipergeométrica, ¿cuál es la probabilidad de que la muestra contenga exactamente 1 servomotor defectuoso?",
+                opciones: ["A. 20.00%", "B. 35.12%", "C. 45.06%", "D. 54.94%"],
+                correcta: 2,
+                solucion: "Hipergeométrica (<i>N</i> = 25, <i>K</i> = 5, <i>n</i> = 4, <i>k</i> = 1): <i>P</i>(<i>X</i> = 1) = [C(5, 1) × C(20, 3)] / C(25, 4) = (5 × 1140) / 12650 ≈ 0.4506 = <strong>45.06%</strong>."
+            },
+            {
+                num: 7,
+                enunciado: "Un portal de banca digital registra un promedio de 4.5 errores de conexión por hora (λ = 4.5) siguiendo una distribución de Poisson. ¿Cuál es la probabilidad de que en la próxima hora se registren exactamente 2 errores?",
+                opciones: ["A. 11.25%", "B. 22.50%", "C. 18.49%", "D. 7.21%"],
+                correcta: 0,
+                solucion: "Poisson (λ = 4.5, <i>k</i> = 2): <i>P</i>(<i>X</i> = 2) = (e<sup>−4.5</sup> · 4.5<sup>2</sup>) / 2! = (0.011109 × 20.25) / 2 ≈ 0.1125 = <strong>11.25%</strong>."
+            },
+            {
+                num: 8,
+                enunciado: "El tiempo de espera de un bus en una estación sigue una distribución continua uniforme en el intervalo [0, 20] minutos. ¿Cuál es la probabilidad de que un pasajero espere entre 5 y 13 minutos?",
+                opciones: ["A. 25.00%", "B. 35.00%", "C. 65.00%", "D. 40.00%"],
+                correcta: 3,
+                solucion: "Uniforme continua <i>f</i>(<i>x</i>) = 1/(20 − 0) = 1/20: <i>P</i>(5 ≤ <i>X</i> ≤ 13) = (13 − 5) / 20 = 8 / 20 = 0.40 = <strong>40.00%</strong>."
+            },
+            {
+                num: 9,
+                enunciado: "Se lanzan 3 monedas balanceadas distintas y se define <i>X</i> como el número de caras obtenidas. Complete la tabla de distribución de probabilidad y determine el valor de <i>F</i>(<i>X</i> ≤ 2):",
+                tabla: {
+                    headers: ["<i>x</i>", "<i>f</i>(<i>X</i> = <i>x</i>)", "<i>F</i>(<i>X</i> ≤ <i>x</i>)"],
+                    rows: [
+                        ["0", { est: "0.125" }, { est: "0.125" }],
+                        ["1", { est: "0.375" }, { est: "____", sol: "0.500", hueco: true }],
+                        ["2", { est: "____", sol: "0.375", hueco: true }, { est: "____", sol: "0.875", hueco: true }],
+                        ["3", { est: "0.125" }, { est: "1.000" }]
+                    ]
+                },
+                opciones: ["A. 0.500", "B. 0.875", "C. 0.375", "D. 0.750"],
+                correcta: 1,
+                solucion: "Espacio muestral de 2<sup>3</sup> = 8 resultados: <i>f</i>(2) = C(3, 2)(0.5)<sup>3</sup> = 3/8 = 0.375. Acumulada: <i>F</i>(2) = 0.125 + 0.375 + 0.375 = <strong>0.875</strong>."
+            },
+            {
+                num: 10,
+                enunciado: "Con base en la tabla de distribución de probabilidad del ejercicio anterior (lanzamiento de 3 monedas balanceadas), ¿cuál es el valor esperado <i>E</i>[<i>X</i>] del número de caras?",
+                opciones: ["A. 1.00", "B. 2.00", "C. 1.50", "D. 1.25"],
+                correcta: 2,
+                solucion: "<i>E</i>[<i>X</i>] = Σ <i>x</i>·<i>f</i>(<i>x</i>) = 0(0.125) + 1(0.375) + 2(0.375) + 3(0.125) = <strong>1.50</strong> (equivalente a <i>np</i> = 3 × 0.5 = 1.50)."
+            }
+        ]
+    },
+    {
+        version: "B",
+        clave: "1:C · 2:C · 3:A · 4:A · 5:D · 6:B · 7:D · 8:B · 9:C · 10:A",
+        preguntas: [
+            {
+                num: 1,
+                enunciado: "En una pasarela de pagos, el 2% de las transacciones son fraudulentas. Un algoritmo antifraude detecta correctamente el 95% de los fraudes, pero genera una alerta falsa en el 5% de las transacciones legítimas. Si el sistema genera una alerta, ¿cuál es la probabilidad de que la transacción sea realmente fraudulenta?",
+                opciones: ["A. 19.00%", "B. 38.00%", "C. 27.94%", "D. 45.20%"],
+                correcta: 2,
+                solucion: "Por Teorema de Bayes: <i>P</i>(<i>F</i>|<i>A</i>) = (0.02 × 0.95) / (0.02 × 0.95 + 0.98 × 0.05) = 0.019 / 0.068 ≈ 0.2794 = <strong>27.94%</strong>."
+            },
+            {
+                num: 2,
+                enunciado: "De un grupo de 5 matrimonios (10 personas en total), se debe seleccionar una delegación de 4 personas. ¿De cuántas maneras puede conformarse si no incluye ningún matrimonio completo?",
+                opciones: ["A. 40", "B. 60", "C. 80", "D. 120"],
+                correcta: 2,
+                solucion: "Se eligen 4 matrimonios distintos y 1 persona de cada uno: C(5, 4) × 2<sup>4</sup> = 5 × 16 = <strong>80</strong> maneras."
+            },
+            {
+                num: 3,
+                enunciado: "En un equipo de desarrollo hay 8 programadores backend y 4 frontend. Se requiere conformar un comité de 5 integrantes. ¿Cuántas formas existen de seleccionar el comité si todos sus integrantes deben ser desarrolladores backend?",
+                opciones: ["A. 56", "B. 70", "C. 120", "D. 792"],
+                correcta: 0,
+                solucion: "Se seleccionan los 5 integrantes únicamente entre los 8 backend: C(8, 5) = (8 × 7 × 6) / 6 = <strong>56</strong> formas."
+            },
+            {
+                num: 4,
+                enunciado: "En un grupo de 120 estudiantes, 72 cursan estadística, 54 cursan programación y 26 cursan ambas asignaturas. ¿Cuál es la probabilidad de que un estudiante seleccionado al azar no curse ninguna de las dos asignaturas?",
+                opciones: ["A. 16.67%", "B. 21.67%", "C. 45.00%", "D. 83.33%"],
+                correcta: 0,
+                solucion: "Cursan al menos una: 72 + 54 − 26 = 100. Ninguna: 120 − 100 = 20. Así, <i>P</i> = 20 / 120 ≈ 0.1667 = <strong>16.67%</strong>."
+            },
+            {
+                num: 5,
+                enunciado: "Se ordenan en un estante 4 libros distintos de matemáticas, 3 de física y 2 de química. ¿De cuántas maneras pueden alinearse si todos los libros de una misma materia deben permanecer juntos?",
+                opciones: ["A. 864", "B. 1296", "C. 3024", "D. 1728"],
+                correcta: 3,
+                solucion: "Permutación de 3 bloques por permutaciones internas: 3! × 4! × 3! × 2! = 6 × 24 × 6 × 2 = <strong>1728</strong>."
+            },
+            {
+                num: 6,
+                enunciado: "Un consejo directivo tiene 18 miembros: 7 especialistas financieros y 11 estrategas de operaciones. Se eligen al azar y sin reemplazo 5 directores para un comité de crisis. ¿Cuál es la probabilidad de que el comité incluya exactamente 3 especialistas financieros?",
+                opciones: ["A. 15.80%", "B. 22.47%", "C. 38.89%", "D. 29.15%"],
+                correcta: 1,
+                solucion: "Hipergeométrica (<i>N</i> = 18, <i>K</i> = 7, <i>n</i> = 5, <i>k</i> = 3): <i>P</i>(<i>X</i> = 3) = [C(7, 3) × C(11, 2)] / C(18, 5) = (35 × 55) / 8568 ≈ 0.2247 = <strong>22.47%</strong>."
+            },
+            {
+                num: 7,
+                enunciado: "Los registros de seguridad de una planta petroquímica muestran un promedio de 0.6 incidentes menores por mes (λ = 0.6) bajo un proceso de Poisson. ¿Cuál es la probabilidad de que el próximo mes transcurra sin ningún incidente (<i>x</i> = 0)?",
+                opciones: ["A. 40.00%", "B. 32.93%", "C. 60.00%", "D. 54.88%"],
+                correcta: 3,
+                solucion: "Poisson (λ = 0.6, <i>k</i> = 0): <i>P</i>(<i>X</i> = 0) = (e<sup>−0.6</sup> · 0.6<sup>0</sup>) / 0! = e<sup>−0.6</sup> ≈ 0.5488 = <strong>54.88%</strong>."
+            },
+            {
+                num: 8,
+                enunciado: "El tiempo entre fallos de un servidor sigue una distribución exponencial con una media de 5 horas (tasa λ = 0.2 fallos/hora). ¿Cuál es la probabilidad de que el servidor opere más de 5 horas sin fallar?",
+                opciones: ["A. 63.21%", "B. 36.79%", "C. 20.00%", "D. 50.00%"],
+                correcta: 1,
+                solucion: "Distribución exponencial: <i>P</i>(<i>X</i> > <i>x</i>) = e<sup>−λ<i>x</i></sup> = e<sup>−0.2 × 5</sup> = e<sup>−1</sup> ≈ 0.3679 = <strong>36.79%</strong>."
+            },
+            {
+                num: 9,
+                enunciado: "En una campaña digital, la probabilidad de compra de un visitante es <i>p</i> = 0.4. Si se observan <i>n</i> = 3 visitantes independientes (<i>X</i> ~ Binomial(3, 0.4)), complete la tabla de distribución de probabilidad y halle <i>F</i>(<i>X</i> ≤ 1):",
+                tabla: {
+                    headers: ["<i>x</i>", "<i>f</i>(<i>X</i> = <i>x</i>)", "<i>F</i>(<i>X</i> ≤ <i>x</i>)"],
+                    rows: [
+                        ["0", { est: "0.216" }, { est: "0.216" }],
+                        ["1", { est: "____", sol: "0.432", hueco: true }, { est: "____", sol: "0.648", hueco: true }],
+                        ["2", { est: "0.288" }, { est: "0.936" }],
+                        ["3", { est: "0.064" }, { est: "1.000" }]
+                    ]
+                },
+                opciones: ["A. 0.432", "B. 0.216", "C. 0.648", "D. 0.936"],
+                correcta: 2,
+                solucion: "<i>f</i>(1) = C(3, 1)(0.4)<sup>1</sup>(0.6)<sup>2</sup> = 3(0.4)(0.36) = 0.432. Por tanto, <i>F</i>(1) = 0.216 + 0.432 = <strong>0.648</strong>."
+            },
+            {
+                num: 10,
+                enunciado: "A partir de la tabla de distribución de probabilidad del ejercicio anterior (<i>X</i> ~ Binomial(3, 0.4)), ¿cuál es el número esperado de compradores <i>E</i>[<i>X</i>]?",
+                opciones: ["A. 1.20", "B. 1.50", "C. 0.80", "D. 1.80"],
+                correcta: 0,
+                solucion: "<i>E</i>[<i>X</i>] = 0(0.216) + 1(0.432) + 2(0.288) + 3(0.064) = <strong>1.20</strong> (o directamente <i>np</i> = 3 × 0.4 = 1.20)."
+            }
+        ]
+    },
+    {
+        version: "C",
+        clave: "1:D · 2:C · 3:B · 4:A · 5:D · 6:A · 7:C · 8:B · 9:A · 10:D",
+        preguntas: [
+            {
+                num: 1,
+                enunciado: "En una línea de ensamble, el 5% de las tarjetas electrónicas presentan defectos. Un sensor óptico detecta el 90% de las tarjetas defectuosas, pero rechaza erróneamente el 5% de las tarjetas buenas. Si el sensor rechaza una tarjeta, ¿cuál es la probabilidad de que realmente esté defectuosa?",
+                opciones: ["A. 45.00%", "B. 32.10%", "C. 61.50%", "D. 48.65%"],
+                correcta: 3,
+                solucion: "Por Teorema de Bayes: <i>P</i>(<i>D</i>|<i>R</i>) = (0.05 × 0.90) / (0.05 × 0.90 + 0.95 × 0.05) = 0.045 / 0.0925 ≈ 0.4865 = <strong>48.65%</strong>."
+            },
+            {
+                num: 2,
+                enunciado: "De un grupo de 5 matrimonios (10 personas en total), se selecciona una delegación de 4 personas. ¿De cuántas maneras puede conformarse si incluye exactamente un matrimonio completo?",
+                opciones: ["A. 80", "B. 100", "C. 120", "D. 210"],
+                correcta: 2,
+                solucion: "Se elige 1 matrimonio completo, 2 de los 4 restantes y 1 persona de cada uno: C(5, 1) × C(4, 2) × 2<sup>2</sup> = 5 × 6 × 4 = <strong>120</strong>."
+            },
+            {
+                num: 3,
+                enunciado: "Un área de tecnología cuenta con 7 programadores backend y 5 frontend. Se requiere formar un comité de 4 personas. ¿De cuántas formas puede integrarse si debe incluir al menos un desarrollador frontend?",
+                opciones: ["A. 35", "B. 460", "C. 495", "D. 420"],
+                correcta: 1,
+                solucion: "Por complemento (total menos solo backend): C(12, 4) − C(7, 4) = 495 − 35 = <strong>460</strong> formas."
+            },
+            {
+                num: 4,
+                enunciado: "En una facultad de 150 estudiantes, 90 cursan cálculo, 60 cursan física y 30 cursan ambas materias. ¿Cuál es la probabilidad de que un estudiante elegido al azar curse al menos una de las dos asignaturas?",
+                opciones: ["A. 80.00%", "B. 20.00%", "C. 60.00%", "D. 73.33%"],
+                correcta: 0,
+                solucion: "Regla de la adición: <i>P</i>(<i>C</i> ∪ <i>F</i>) = (90 + 60 − 30) / 150 = 120 / 150 = 0.80 = <strong>80.00%</strong>."
+            },
+            {
+                num: 5,
+                enunciado: "Una urna contiene 6 bolas rojas, 3 azules y 3 verdes. Se extraen tres bolas consecutivamente sin reemplazo. ¿Cuál es la probabilidad de obtener primero una roja, luego una azul y finalmente una verde?",
+                opciones: ["A. 1/22", "B. 3/44", "C. 1/12", "D. 9/220"],
+                correcta: 3,
+                solucion: "Regla de la multiplicación sin reemplazo: <i>P</i> = (6/12) × (3/11) × (3/10) = 54/1320 = <strong>9/220</strong>."
+            },
+            {
+                num: 6,
+                enunciado: "Un almacén recibe un lote de 20 sensores industriales, de los cuales 4 están defectuosos. Se toma una muestra aleatoria de 3 sensores sin reemplazo. Usando la distribución hipergeométrica, ¿cuál es la probabilidad de encontrar al menos un sensor defectuoso?",
+                opciones: ["A. 50.88%", "B. 49.12%", "C. 42.11%", "D. 20.00%"],
+                correcta: 0,
+                solucion: "Por complemento (<i>N</i> = 20, <i>K</i> = 4, <i>n</i> = 3): <i>P</i>(<i>X</i> ≥ 1) = 1 − [C(4, 0) × C(16, 3)] / C(20, 3) = 1 − 560/1140 ≈ 0.5088 = <strong>50.88%</strong>."
+            },
+            {
+                num: 7,
+                enunciado: "Un servidor en la nube registra un promedio de 3 solicitudes fallidas por hora (λ = 3) siguiendo una distribución de Poisson. ¿Cuál es la probabilidad de que en la próxima hora ocurra exactamente 1 solicitud fallida?",
+                opciones: ["A. 22.40%", "B. 4.98%", "C. 14.94%", "D. 33.33%"],
+                correcta: 2,
+                solucion: "Poisson (λ = 3, <i>k</i> = 1): <i>P</i>(<i>X</i> = 1) = (e<sup>−3</sup> · 3<sup>1</sup>) / 1! = 3e<sup>−3</sup> ≈ 0.1494 = <strong>14.94%</strong>."
+            },
+            {
+                num: 8,
+                enunciado: "Una variable aleatoria continua <i>X</i> tiene función de densidad de probabilidad <i>f</i>(<i>x</i>) = <i>kx</i> para 0 ≤ <i>x</i> ≤ 4 (y 0 en otro caso). Determine la constante <i>k</i> y calcule <i>P</i>(<i>X</i> ≤ 2):",
+                opciones: ["A. 50.00%", "B. 25.00%", "C. 12.50%", "D. 37.50%"],
+                correcta: 1,
+                solucion: "∫<sub>0</sub><sup>4</sup> <i>kx</i> d<i>x</i> = 8<i>k</i> = 1 ⇒ <i>k</i> = 1/8. Luego <i>P</i>(<i>X</i> ≤ 2) = ∫<sub>0</sub><sup>2</sup> (<i>x</i>/8) d<i>x</i> = [<i>x</i><sup>2</sup>/16]<sub>0</sub><sup>2</sup> = 4/16 = 0.25 = <strong>25.00%</strong>."
+            },
+            {
+                num: 9,
+                enunciado: "Una variable discreta <i>X</i> ∈ {1, 2, 3, 6} tiene función de probabilidad <i>f</i>(<i>x</i>) = <i>c</i>/<i>x</i>. Halle el valor de <i>c</i> para completar la tabla y determine <i>F</i>(<i>X</i> ≤ 2):",
+                tabla: {
+                    headers: ["<i>x</i>", "<i>f</i>(<i>X</i> = <i>x</i>)", "<i>F</i>(<i>X</i> ≤ <i>x</i>)"],
+                    rows: [
+                        ["1", { est: "____", sol: "1/2", hueco: true }, { est: "____", sol: "1/2", hueco: true }],
+                        ["2", { est: "____", sol: "1/4", hueco: true }, { est: "____", sol: "3/4", hueco: true }],
+                        ["3", { est: "1/6" }, { est: "11/12" }],
+                        ["6", { est: "1/12" }, { est: "1" }]
+                    ]
+                },
+                opciones: ["A. c = 1/2 y F(2) = 3/4", "B. c = 1/2 y F(2) = 1/4", "C. c = 1/4 y F(2) = 3/4", "D. c = 1/3 y F(2) = 1/2"],
+                correcta: 0,
+                solucion: "<i>c</i>(1 + 1/2 + 1/3 + 1/6) = 2<i>c</i> = 1 ⇒ <strong><i>c</i> = 1/2</strong>. Así <i>f</i>(1) = 1/2, <i>f</i>(2) = 1/4 y <i>F</i>(2) = 1/2 + 1/4 = <strong>3/4</strong>."
+            },
+            {
+                num: 10,
+                enunciado: "Con base en la tabla de distribución de probabilidad completada en el ejercicio anterior (<i>f</i>(<i>x</i>) = 1/(2<i>x</i>) para <i>x</i> ∈ {1, 2, 3, 6}), ¿cuál es el valor esperado <i>E</i>[<i>X</i>]?",
+                opciones: ["A. 1.50", "B. 3.00", "C. 2.50", "D. 2.00"],
+                correcta: 3,
+                solucion: "<i>E</i>[<i>X</i>] = Σ <i>x</i>·<i>f</i>(<i>x</i>) = 1(1/2) + 2(1/4) + 3(1/6) + 6(1/12) = 0.5 + 0.5 + 0.5 + 0.5 = <strong>2.00</strong>."
+            }
+        ]
+    },
+    {
+        version: "D",
+        clave: "1:A · 2:D · 3:B · 4:C · 5:A · 6:D · 7:B · 8:C · 9:B · 10:A",
+        preguntas: [
+            {
+                num: 1,
+                enunciado: "En un laboratorio, el 4% de las muestras analizadas contienen un contaminante. Una prueba rápida detecta correctamente el 95% de las muestras contaminadas, pero arroja falso positivo en el 2% de las muestras limpias. Si la prueba da positivo, ¿cuál es la probabilidad de que la muestra realmente esté contaminada?",
+                opciones: ["A. 66.43%", "B. 33.57%", "C. 52.10%", "D. 78.20%"],
+                correcta: 0,
+                solucion: "Por Teorema de Bayes: <i>P</i>(<i>C</i>|+) = (0.04 × 0.95) / (0.04 × 0.95 + 0.96 × 0.02) = 0.038 / 0.0572 ≈ 0.6643 = <strong>66.43%</strong>."
+            },
+            {
+                num: 2,
+                enunciado: "De un grupo de 6 matrimonios (12 personas en total), se debe seleccionar una delegación de 4 personas. ¿De cuántas maneras puede conformarse si incluye exactamente dos matrimonios completos?",
+                opciones: ["A. 10", "B. 12", "C. 30", "D. 15"],
+                correcta: 3,
+                solucion: "Se eligen 2 matrimonios completos entre los 6 disponibles: C(6, 2) = (6 × 5) / 2 = <strong>15</strong> maneras."
+            },
+            {
+                num: 3,
+                enunciado: "En un equipo de ingeniería hay 9 desarrolladores backend y 3 frontend. Se requiere conformar un comité de 4 integrantes. ¿Cuántas formas existen de seleccionar el comité si todos sus integrantes son desarrolladores backend?",
+                opciones: ["A. 84", "B. 126", "C. 495", "D. 369"],
+                correcta: 1,
+                solucion: "Se seleccionan los 4 integrantes entre los 9 backend: C(9, 4) = (9 × 8 × 7 × 6) / 24 = <strong>126</strong> formas."
+            },
+            {
+                num: 4,
+                enunciado: "En un instituto de 100 estudiantes, 65 estudian inglés, 45 estudian francés y 25 estudian ambos idiomas. ¿Cuál es la probabilidad de que un estudiante seleccionado al azar no estudie ninguno de los dos idiomas?",
+                opciones: ["A. 85.00%", "B. 25.00%", "C. 15.00%", "D. 10.00%"],
+                correcta: 2,
+                solucion: "Estudian al menos uno: 65 + 45 − 25 = 85. Ninguno: 100 − 85 = 15. Así, <i>P</i> = 15 / 100 = <strong>15.00%</strong>."
+            },
+            {
+                num: 5,
+                enunciado: "Se ordenan en un estante 3 libros distintos de matemáticas, 3 de física y 2 de química. ¿De cuántas maneras pueden alinearse si todos los libros de una misma materia deben permanecer juntos?",
+                opciones: ["A. 432", "B. 216", "C. 864", "D. 72"],
+                correcta: 0,
+                solucion: "Permutación de 3 bloques por permutaciones internas: 3! × 3! × 3! × 2! = 6 × 6 × 6 × 2 = <strong>432</strong>."
+            },
+            {
+                num: 6,
+                enunciado: "En una campaña de comercio electrónico, la tasa de conversión de un usuario es del 15% (<i>p</i> = 0.15). Si se seleccionan aleatoriamente 12 visitantes independientes, usando la distribución binomial, ¿cuál es la probabilidad de que exactamente 3 realicen una compra?",
+                opciones: ["A. 21.19%", "B. 12.75%", "C. 25.00%", "D. 17.20%"],
+                correcta: 3,
+                solucion: "Binomial (<i>n</i> = 12, <i>p</i> = 0.15, <i>k</i> = 3): <i>P</i>(<i>X</i> = 3) = C(12, 3)(0.15)<sup>3</sup>(0.85)<sup>9</sup> = 220(0.003375)(0.231617) ≈ 0.1720 = <strong>17.20%</strong>."
+            },
+            {
+                num: 7,
+                enunciado: "Un centro de soporte técnico recibe un promedio de 2 tickets críticos por hora (λ = 2) bajo una distribución de Poisson. ¿Cuál es la probabilidad de recibir exactamente 2 tickets críticos en la próxima hora?",
+                opciones: ["A. 13.53%", "B. 27.07%", "C. 18.04%", "D. 36.79%"],
+                correcta: 1,
+                solucion: "Poisson (λ = 2, <i>k</i> = 2): <i>P</i>(<i>X</i> = 2) = (e<sup>−2</sup> · 2<sup>2</sup>) / 2! = 2e<sup>−2</sup> ≈ 0.2707 = <strong>27.07%</strong>."
+            },
+            {
+                num: 8,
+                enunciado: "El puntaje en una prueba estandarizada sigue una distribución normal con media μ = 100 y desviación estándar σ = 15. Aplicando la regla empírica (68% – 95% – 99.7%), ¿cuál es la probabilidad aproximada de obtener un puntaje superior a 115?",
+                opciones: ["A. 32.0%", "B. 68.0%", "C. 16.0%", "D. 2.5%"],
+                correcta: 2,
+                solucion: "Como 115 = μ + 1σ, el 68% está entre 85 y 115. Queda 32% en ambas colas; por simetría, <i>P</i>(<i>X</i> > 115) ≈ <strong>16.0%</strong>."
+            },
+            {
+                num: 9,
+                enunciado: "Se inspeccionan <i>n</i> = 3 conectores de red independientes donde la probabilidad de que un conector requiera ajuste es <i>p</i> = 0.2 (<i>X</i> ~ Binomial(3, 0.2)). Complete la tabla de distribución y halle <i>F</i>(<i>X</i> ≤ 1):",
+                tabla: {
+                    headers: ["<i>x</i>", "<i>f</i>(<i>X</i> = <i>x</i>)", "<i>F</i>(<i>X</i> ≤ <i>x</i>)"],
+                    rows: [
+                        ["0", { est: "0.512" }, { est: "0.512" }],
+                        ["1", { est: "____", sol: "0.384", hueco: true }, { est: "____", sol: "0.896", hueco: true }],
+                        ["2", { est: "0.096" }, { est: "0.992" }],
+                        ["3", { est: "0.008" }, { est: "1.000" }]
+                    ]
+                },
+                opciones: ["A. 0.512", "B. 0.896", "C. 0.384", "D. 0.992"],
+                correcta: 1,
+                solucion: "<i>f</i>(1) = C(3, 1)(0.2)<sup>1</sup>(0.8)<sup>2</sup> = 3(0.2)(0.64) = 0.384. Por tanto, <i>F</i>(1) = 0.512 + 0.384 = <strong>0.896</strong>."
+            },
+            {
+                num: 10,
+                enunciado: "A partir de la tabla de distribución de probabilidad del ejercicio anterior (<i>X</i> ~ Binomial(3, 0.2)), ¿cuál es el número esperado de conectores que requieren ajuste <i>E</i>[<i>X</i>]?",
+                opciones: ["A. 0.60", "B. 0.80", "C. 1.00", "D. 0.40"],
+                correcta: 0,
+                solucion: "<i>E</i>[<i>X</i>] = 0(0.512) + 1(0.384) + 2(0.096) + 3(0.008) = <strong>0.60</strong> (o directamente <i>np</i> = 3 × 0.2 = 0.60)."
+            }
+        ]
+    }
+];
+
+function renderTabla(tabla) {
+    if (!tabla) return "";
+    let html = '<table class="tabla-dist"><thead><tr>';
+    for (const h of tabla.headers) {
+        html += `<th>${h}</th>`;
+    }
+    html += '</tr></thead><tbody>';
+    for (const row of tabla.rows) {
+        html += '<tr>';
+        row.forEach((cell) => {
+            if (typeof cell === 'string') {
+                html += `<td><strong>${cell}</strong></td>`;
+            } else if (cell.hueco) {
+                html += `<td class="celda-hueco"><span class="valor-est">${cell.est}</span><span class="valor-sol">${cell.sol}</span></td>`;
+            } else {
+                html += `<td>${cell.est}</td>`;
+            }
+        });
+        html += '</tr>';
+    }
+    html += '</tbody></table>';
+    return html;
+}
+
+function renderExamenes() {
+    const container = document.getElementById("contenedor-examenes");
+    container.innerHTML = EXAMENES.map(ex => {
+        const preguntasHtml = ex.preguntas.map(p => {
+            const opcionesHtml = p.opciones.map((op, idx) => {
+                const cls = idx === p.correcta ? "opcion correcta" : "opcion";
+                return `<div class="${cls}">${op}</div>`;
+            }).join("");
+
+            return `
+                <div class="pregunta">
+                    <div class="enunciado"><strong>${p.num}.</strong> ${p.enunciado}</div>
+                    ${renderTabla(p.tabla)}
+                    ${opcionesHtml}
+                    <div class="justificacion">
+                        <strong>Justificación:</strong>
+                        <div class="solucion-texto">${p.solucion}</div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        return `
+            <section class="examen-version" data-version="${ex.version}">
+                <div class="encabezado">
+                    <img src="logoutb.png" alt="Logo UTB" class="logo" onerror="this.style.display='none'">
+                    <div>
+                        <h2>Universidad Tecnológica de Bolívar</h2>
+                        <h3>Dirección de Ciencias Básicas</h3>
+                        <h3>Estadística y Probabilidad</h3>
+                        <h3>Parcial - Corte 3 <span class="version-tag">Versión ${ex.version}</span></h3>
+                    </div>
+                </div>
+                <p class="datos-estudiante">
+                    <strong>Nombre:</strong> ___________________________________
+                    &nbsp;&nbsp;&nbsp;
+                    <strong>Grupo:</strong> _______________
+                </p>
+                <div class="instrucciones">
+                    Seleccione la respuesta correcta en cada caso y justifique el procedimiento utilizado. No se evaluarán respuestas sin justificación.
+                </div>
+                <div class="clave-rapida">
+                    <strong>Clave Docente (Versión ${ex.version}):</strong> ${ex.clave}
+                </div>
+                <div class="columnas">
+                    ${preguntasHtml}
+                </div>
+            </section>
+        `;
+    }).join("");
+}
+
+const state = {
+    version: "ALL",
+    solucionario: false,
+    ocultarJust: false
+};
+
+function updateUI() {
+    const sections = document.querySelectorAll(".examen-version");
+    sections.forEach(sec => {
+        const show = state.version === "ALL" || sec.dataset.version === state.version;
+        sec.classList.toggle("hidden", !show);
+    });
+
+    document.body.classList.toggle("modo-solucionario", state.solucionario);
+    document.body.classList.toggle("ocultar-espacio-just", state.ocultarJust);
+
+    document.querySelectorAll("[data-version].pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.version === state.version);
+    });
+
+    document.getElementById("btn-estudiante").classList.toggle("active", !state.solucionario);
+    document.getElementById("btn-solucionario").classList.toggle("active", state.solucionario);
+    document.getElementById("btn-toggle-just").classList.toggle("active", state.ocultarJust);
+
+    const verLabel = state.version === "ALL" ? "4 versiones (A–D)" : `Versión ${state.version}`;
+    const modeLabel = state.solucionario ? "Solucionario Docente" : "Vista Estudiante";
+    document.getElementById("status-info").textContent = `Mostrando ${verLabel} · ${modeLabel}`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    renderExamenes();
+
+    document.querySelectorAll("[data-version].pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            state.version = btn.dataset.version;
+            updateUI();
+        });
+    });
+
+    document.getElementById("btn-estudiante").addEventListener("click", () => {
+        state.solucionario = false;
+        updateUI();
+    });
+
+    document.getElementById("btn-solucionario").addEventListener("click", () => {
+        state.solucionario = true;
+        updateUI();
+    });
+
+    document.getElementById("btn-toggle-just").addEventListener("click", () => {
+        state.ocultarJust = !state.ocultarJust;
+        updateUI();
+    });
+
+    document.getElementById("btn-imprimir").addEventListener("click", () => {
+        window.print();
+    });
+
+    updateUI();
+});
+</script>
+</body>
+</html>

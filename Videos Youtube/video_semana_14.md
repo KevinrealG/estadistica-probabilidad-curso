@@ -314,3 +314,71 @@ Ecuación central: $4!$ (movimiento de los 4 elementos) $\times 2!$ (movimiento 
 
 
 
+Discretas: Binomial, Poisson, Hipergeométrica.
+Continua: general(función de densidad de probabilidad, pdf), distribución Exponencial, normal y uniforme.
+
+
+
+
+
+
+# 📊 Taller Aplicado: Modelos Probabilísticos Discretos (Binomial, Hipergeométrico y Poisson)
+
+## 🔵 Sección 1: Distribución Binomial
+
+*Criterio de uso: Ensayos independientes repetidos $n$ veces, con dos resultados posibles (éxito/fracaso) y probabilidad de éxito $p$ constante.*
+
+### **Ejercicio 1: Conversión en Analítica de Marketing Digital**
+
+Una empresa de comercio electrónico lanza una campaña de anuncios personalizados. Históricamente, la tasa de conversión (probabilidad de que un usuario haga clic y compre) es del **$15\%$ ($p = 0.15$)**. Si el sistema selecciona aleatoriamente a **$12$ visitantes** únicos durante la hora pico:
+
+1. ¿Cuál es la probabilidad de que exactamente **$3$** de ellos realicen una compra?
+2. ¿Cuál es la probabilidad de que **a lo sumo $2$** realicen una compra?
+3. Calcule el número esperado de compradores en ese grupo y su desviación estándar.
+
+### **Ejercicio 2: Control de Calidad en Componentes de Redes**
+
+Un proveedor de fibra óptica garantiza que el **$92\%$ ($p = 0.92$)** de los conectores entregados cumplen con los estándares ópticos sin pérdida de señal. Un ingeniero de telecomunicaciones recibe un lote y toma una muestra aleatoria de **$20$ conectores**:
+
+1. ¿Cuál es la probabilidad de que **todos** los conectores de la muestra cumplan con el estándar?
+2. ¿Cuál es la probabilidad de que **al menos $18$** conectores sean ópticamente perfectos?
+
+---
+
+## 🟢 Sección 2: Distribución Hipergeométrica
+
+*Criterio de uso: Población finita $N$, dividida en dos grupos ($K$ éxitos y $N-K$ fracasos), donde se extrae una muestra de tamaño $n$ **sin reemplazo**.*
+
+### **Ejercicio 3: Auditoría de Lotes en Cadena de Suministro**
+
+Una planta de manufactura recibe un cargamento de **$25$ servomotores** para brazos robóticos. Por un fallo en la línea de fundición, se sabe que **$5$ de esos servomotores están defectuosos**. El departamento de auditoría extrae una muestra aleatoria de **$4$ servomotores sin reemplazo** para una prueba destructiva:
+
+1. ¿Cuál es la probabilidad de que la muestra contenga **exactamente $1$** servomotor defectuoso?
+2. ¿Cuál es la probabilidad de que la muestra contenga **al menos un** servomotor defectuoso?
+
+### **Ejercicio 4: Selección de Comité Directivo**
+
+El consejo de administración de una corporación está compuesto por **$18$ directores**, de los cuales **$7$ son especialistas financieros** y **$11$ son estrategas de operaciones**. Para conformar un comité de crisis urgente, se eligen al azar y sin reemplazo **$5$ directores**:
+
+1. ¿Cuál es la probabilidad de que el comité esté integrado por **exactamente $3$ especialistas financieros**?
+2. ¿Cuál es la probabilidad de que la mayoría del comité ($3$ o más) pertenezca al área de operaciones?
+
+---
+
+## 🟣 Sección 3: Distribución de Poisson
+
+*Criterio de uso: Conteo de eventos raros que ocurren de manera independiente a una tasa media constante $\lambda$ en un intervalo continuo de tiempo o espacio.*
+
+### **Ejercicio 5: Gestión de Tráfico en Servidores Cloud**
+
+Un portal de banca digital registra un promedio de **$4.5$ errores de conexión por hora ($\lambda = 4.5$)** debido a saturación de la red. Asumiendo que las fallas ocurren de forma independiente:
+
+1. ¿Cuál es la probabilidad de que en la próxima hora se registre **exactamente $2$ errores**?
+2. ¿Cuál es la probabilidad de que en un turno de **$2$ horas** se registren **menos de $4$ errores** en total? *(Ajuste de tasa)*.
+
+### **Ejercicio 6: Seguridad Industrial en Planta**
+
+Los registros de seguridad de una planta petroquímica muestran que ocurre un promedio de **$0.6$ incidentes menores por mes ($\lambda = 0.6$)**:
+
+1. ¿Cuál es la probabilidad de que el próximo mes transcurra **sin ningún incidente** ($x = 0$)?
+2. Utilizando la propiedad de esperanza de Poisson, ¿cuántos incidentes esperaría que ocurran acumuladamente en un año de operación ($12$ meses)?
