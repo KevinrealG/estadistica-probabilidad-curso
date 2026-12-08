@@ -1,4 +1,3 @@
- .
 
 4. Preparar la semana  de estadistica
     1. Estructuras
